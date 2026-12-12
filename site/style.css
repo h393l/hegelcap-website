@@ -50,11 +50,14 @@ footer > * + * { margin-top: 24px; }
 
 @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
 
-/* Film grain over the whole page, photo included, so it reads like a print rather than flat screen colour.
-   Two layers from the same tiled noise: dark specks (multiply) and light specks (screen). Together they add texture
-   without shifting the page's colours. Strength: --grain (0 = off, 1 = default). */
-:root { --grain: .6; }
-body::before, body::after { content: ""; position: fixed; inset: 0; z-index: 10; pointer-events: none; background-size: 200px 200px; opacity: var(--grain); }
-body::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='1 1 .8'/%3E%3CfeFuncG type='table' tableValues='1 1 .8'/%3E%3CfeFuncB type='table' tableValues='1 1 .8'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
-body::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='.2 0 0'/%3E%3CfeFuncG type='table' tableValues='.2 0 0'/%3E%3CfeFuncB type='table' tableValues='.2 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); mix-blend-mode: screen; }
-@media print { body::before, body::after { display: none; } }
+/* Film grain, identical to the Hegel portal pages (Philosophy, Overview, Book, Risk, Decisions, Letters):
+   light specks on the black masthead (14%), dark specks on the mint strip (30%) and on the paper (9%). */
+html { background: #F7F7F7; }
+body { background: transparent !important; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .09; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .106 0 0 0 0 .106 0 0 0 0 .106 0 0 0 1.3 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.mast { position: relative; border-top: 0 !important; padding-top: 6px; background: linear-gradient(#5AF49F 0 6px, #1B1B1B 6px) !important; }
+.mast::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: screen; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .97 0 0 0 0 .97 0 0 0 0 .97 0 0 0 1.3 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.mast::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; pointer-events: none; opacity: .3; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .106 0 0 0 0 .106 0 0 0 0 .106 0 0 0 1.3 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.mast > * { position: relative; z-index: 1; }
+body { background: transparent !important; }
+@media print { body::before, .mast::before, .mast::after, .picture::before { display: none; } }
