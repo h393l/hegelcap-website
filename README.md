@@ -3,7 +3,7 @@
 The public site at www.hegelcap.com. It is plain HTML and CSS with no build step.
 
 - `site/index.html`: the landing page
-- `site/style.css`: all styles (bone #F9F8F6, charcoal #1A1A1A, Inter)
+- `site/style.css`: all styles, in the Hegel portal style (masthead, #F7F7F7 page, green #007A3D kicker, Inter)
 - `site/404.html`: the not-found page
 - `site/assets/`: images
 - `hosting.json`: Firebase Hosting settings. Old addresses (/login, /portal, /admin) redirect to https://access.hegelcap.com/.
