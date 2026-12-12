@@ -1,0 +1,43 @@
+/* Hegel Capital website. Colours and type match the previous site exactly.
+   bone #F9F8F6 (page), charcoal #1A1A1A (text, button), surface #E5E5E5 (rules). Inter for text, Playfair Display for the name. */
+:root { --bone: #F9F8F6; --charcoal: #1A1A1A; --surface: #E5E5E5; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bone); color: var(--charcoal); font: 16px/1.5 Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+p { margin: 0; }
+
+/* First screen: picture and name side by side on wide screens, stacked on phones */
+.split { display: flex; flex-direction: column; height: 100vh; }
+.picture, .panel { width: 100%; height: 50%; }
+.picture { position: relative; overflow: hidden; background: #E5E7EB; }
+.picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.25) grayscale(1); opacity: .9; }
+.picture::after { content: ""; position: absolute; inset: 0; background: var(--charcoal); opacity: .1; mix-blend-mode: multiply; }
+.panel { display: flex; justify-content: center; align-items: center; padding: 48px; }
+.inner { width: 100%; max-width: 28rem; text-align: center; }
+.inner > * + * { margin-top: 48px; }
+h1 { margin: 0; font: 400 36px/40px "Playfair Display", serif; letter-spacing: -.025em; }
+.kicker { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; opacity: .6; margin-bottom: 24px; }
+.button { display: inline-block; padding: 12px 32px; border: 1px solid var(--charcoal); color: var(--charcoal); font-weight: 500; text-decoration: none; transition: all .3s; }
+.button:hover, .button:focus-visible { background: var(--charcoal); color: var(--bone); }
+
+@media (min-width: 1024px) {
+  .split { flex-direction: row; }
+  .picture, .panel { width: 50%; height: 100%; }
+  .panel { padding: 96px; }
+  .inner { text-align: left; }
+  h1 { font-size: 48px; line-height: 1; }
+}
+
+/* Footer */
+footer { padding: 48px 24px; border-top: 1px solid var(--surface); text-align: center; }
+footer > * { max-width: 56rem; margin-left: auto; margin-right: auto; }
+footer > * + * { margin-top: 32px; }
+.notice { font-size: 14px; line-height: 1.625; opacity: .8; }
+.legal { font-size: 10px; line-height: 1.625; opacity: .5; max-width: 42rem; }
+.contact { font-size: 12px; line-height: 16px; opacity: .6; text-transform: uppercase; letter-spacing: .025em; }
+.contact p + p { margin-top: 8px; }
+.contact a { color: inherit; text-decoration: none; }
+.contact a:hover { text-decoration: underline; }
+.copy { font-size: 10px; line-height: 15px; opacity: .4; text-transform: uppercase; letter-spacing: .1em; }
+
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }

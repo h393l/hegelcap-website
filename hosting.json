@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "glob": "/login{,/**}", "location": "https://access.hegelcap.com/", "statusCode": 302 },
+    { "glob": "/portal{,/**}", "location": "https://access.hegelcap.com/", "statusCode": 302 },
+    { "glob": "/admin{,/**}", "location": "https://access.hegelcap.com/", "statusCode": 302 }
+  ],
+  "headers": [
+    { "glob": "/assets/**", "headers": { "Cache-Control": "public, max-age=604800" } },
+    { "glob": "**", "headers": { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "DENY" } }
+  ]
+}
