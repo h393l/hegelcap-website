@@ -51,11 +51,10 @@ footer > * + * { margin-top: 24px; }
 @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
 
 /* Film grain over the whole page, photo included, so it reads like a print rather than flat screen colour.
-   A tiled noise texture, blended in soft light: it lifts and darkens each tone a little, never changes the colours. */
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 10; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  mix-blend-mode: soft-light; opacity: .55;
-}
-@media print { body::after { display: none; } }
+   Two layers from the same tiled noise: dark specks (multiply) and light specks (screen). Together they add texture
+   without shifting the page's colours. Strength: --grain (0 = off, 1 = default). */
+:root { --grain: 1; }
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: 10; pointer-events: none; background-size: 200px 200px; opacity: var(--grain); }
+body::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='1 1 .8'/%3E%3CfeFuncG type='table' tableValues='1 1 .8'/%3E%3CfeFuncB type='table' tableValues='1 1 .8'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
+body::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='.2 0 0'/%3E%3CfeFuncG type='table' tableValues='.2 0 0'/%3E%3CfeFuncB type='table' tableValues='.2 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); mix-blend-mode: screen; }
+@media print { body::before, body::after { display: none; } }
